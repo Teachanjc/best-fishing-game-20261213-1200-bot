@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tidebound Angler — 潮汐釣手</title>
+<link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+<div id="stage" data-state="idle">
+  <canvas id="scene" width="1280" height="720"></canvas>
+  <div id="hud">
+    <div id="title">🎣 Tidebound Angler <span>潮汐釣手</span></div>
+    <div class="hud-stat">金幣 <b id="coins">0</b></div>
+    <div class="hud-stat"><span id="dayLabel">第 1 日</span> <b id="clock">17:30</b> <span id="phase">黃昏</span></div>
+    <div class="hud-stat">天氣 <b id="weather">晴</b></div>
+    <div class="hud-stat">連釣 <b id="combo">x0</b></div>
+    <div class="hud-spacer"></div>
+    <button id="btnCast" class="btn primary">拋竿</button>
+    <button id="btnWait" class="btn">等 2 小時</button>
+    <button id="btnCodex" class="btn">圖鑑</button>
+    <button id="btnShop" class="btn">商店</button>
+    <button id="btnQuests" class="btn">任務 <span id="questDot" class="dot hidden">!</span></button>
+    <button id="btnSound" class="btn small">🔊</button>
+  </div>
+  <div id="spots"></div>
+  <div id="logPanel">
+    <div class="panel-title">漁獲日誌 <span id="todayEarned">今日收入 0 金幣</span></div>
+    <div id="logList"></div>
+    <button id="btnSell" class="btn primary wide">賣出全部漁獲</button>
+    <div id="creelLine">魚簍：0 條</div>
+  </div>
+  <div id="tension" class="hidden">
+    <div id="tensionFish">—</div>
+    <div id="tensionBarWrap"><div id="tensionBar"></div><div id="tensionLimit"></div></div>
+    <div id="tensionLabel">㩒住滑鼠 / 空白鍵收線 · 鬆開減壓</div>
+    <div id="distLine">距離 0m</div>
+  </div>
+  <div id="biteFlash" class="hidden">！</div>
+  <div id="toast"></div>
+  <div id="hint">滑鼠 / 空白鍵：拋竿 · 起竿 · 收線（㩒住）</div>
+  <div id="catchModal" class="hidden">
+    <div class="modal-card">
+      <div class="modal-title">釣到啦！</div>
+      <canvas id="catchCanvas" width="360" height="150"></canvas>
+      <div id="catchName" class="catch-name">—</div>
+      <div id="catchRarity" class="catch-rarity">—</div>
+      <div id="catchStats">—</div>
+      <button id="btnContinue" class="btn primary wide">繼續釣魚</button>
+    </div>
+  </div>
+  <div id="overlay" class="hidden">
+    <div class="overlay-card">
+      <div class="overlay-head"><span id="overlayTitle">圖鑑</span><button id="btnCloseOverlay" class="btn small">✕</button></div>
+      <div id="overlayBody"></div>
+    </div>
+  </div>
+</div>
+<script type="module" src="src/game.js"></script>
+</body>
+</html>
